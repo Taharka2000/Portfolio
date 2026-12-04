@@ -113,13 +113,21 @@ export default function Home() {
                   </div>
                   <div className="dated-list__body">
                     <h3 className="item-title">{job.role}</h3>
-                    <p className="item-subtitle">{job.company}</p>
+                    <p className="item-subtitle">
+                      {job.company}, {job.type}
+                    </p>
                     <p className="item-text">{job.description}</p>
-                    {job.link && (
-                      <a href={job.link.href} className="text-link" target="_blank" rel="noopener noreferrer">
-                        {job.link.label}
-                        <Icon name="arrow-up-right" className="icon icon--sm" />
-                      </a>
+                    {job.links && (
+                      <ul className="link-row">
+                        {job.links.map((link) => (
+                          <li key={link.href}>
+                            <a href={link.href} className="text-link" target="_blank" rel="noopener noreferrer">
+                              {link.label}
+                              <Icon name="arrow-up-right" className="icon icon--sm" />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
                     )}
                   </div>
                 </li>
@@ -146,15 +154,27 @@ export default function Home() {
                     ))}
                   </ul>
                 )}
-                <ul className="tag-list" aria-label="Technologies">
-                  {featuredProject.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-                <a href={featuredProject.link.href} className="button button--primary card__cta" target="_blank" rel="noopener noreferrer">
-                  {featuredProject.link.label}
-                  <Icon name="arrow-up-right" />
-                </a>
+                <div className="card__footer">
+                  {featuredProject.tags && (
+                    <ul className="tag-list" aria-label="Technologies">
+                      {featuredProject.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                  )}
+                  <div className="card__actions">
+                    <a href={featuredProject.link.href} className="button button--primary" target="_blank" rel="noopener noreferrer">
+                      {featuredProject.link.label}
+                      <Icon name="arrow-up-right" />
+                    </a>
+                    {featuredProject.secondaryLink && (
+                      <a href={featuredProject.secondaryLink.href} className="button button--secondary" target="_blank" rel="noopener noreferrer">
+                        {featuredProject.secondaryLink.label}
+                        <Icon name="arrow-up-right" />
+                      </a>
+                    )}
+                  </div>
+                </div>
               </article>
 
               {projects.map((project) => (
@@ -162,16 +182,20 @@ export default function Home() {
                   <p className="card__kind">{project.kind}</p>
                   <h3 className="card__title">{project.title}</h3>
                   <p className="card__text">{project.description}</p>
-                  <ul className="tag-list" aria-label="Technologies">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <a href={project.link.href} className="text-link card__link" target="_blank" rel="noopener noreferrer">
-                    {project.link.label}
-                    <Icon name="arrow-up-right" className="icon icon--sm" />
-                    <span className="visually-hidden"> : {project.title}</span>
-                  </a>
+                  <div className="card__footer">
+                    {project.tags && (
+                      <ul className="tag-list" aria-label="Technologies">
+                        {project.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <a href={project.link.href} className="text-link" target="_blank" rel="noopener noreferrer">
+                      {project.link.label}
+                      <Icon name="arrow-up-right" className="icon icon--sm" />
+                      <span className="visually-hidden"> : {project.title}</span>
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>

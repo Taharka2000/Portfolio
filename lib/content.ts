@@ -1,77 +1,104 @@
-// Contenu du portfolio, repris du CV de Sammba Yero Taharka Sow.
+// Contenu du portfolio, repris du CV de Sammba Yero Taharka Sow (version ATS).
 // Toute modification de texte se fait ici : les composants ne contiennent pas de contenu en dur.
+
+export type Link = { href: string; label: string };
 
 export const profile = {
   name: "Sammba Yero Taharka Sow",
   shortName: "Sammba Sow",
-  role: "Développeur FullStack",
+  role: "Développeur FullStack JavaScript",
   location: "Sénégal",
   email: "sammbasow1999@gmail.com",
   phoneDisplay: "+221 77 596 84 26",
   phoneHref: "tel:+221775968426",
   cv: "/SammbaYeroTaharkaSow.pdf",
-  github: "https://github.com/Taharka2000?tab=repositories",
+  github: "https://github.com/Taharka2000",
   linkedin: "https://www.linkedin.com/in/sammba-yero-taharka-sow-4863a223a/",
   lead:
-    "Je conçois et développe des applications web avec React, Next.js et Node.js, et j'automatise leur déploiement avec Docker et GitLab CI/CD.",
+    "Je conçois et développe des applications web avec React, Next.js et Node.js, et je mets en place leurs pipelines CI/CD avec Docker et GitLab.",
   about: [
-    "Développeur passionné, avec une solide formation académique en informatique et une expérience pratique du développement de logiciels. Je maîtrise les concepts du développement web et mobile, du front-end jusqu'à la mise en production.",
-    "Je travaille aussi bien en équipe qu'en autonomie. J'aime apprendre et m'adapter aux nouvelles technologies, et je m'engage à livrer des solutions de qualité. Depuis mai 2024, je forme et j'accompagne des apprenants en développement web chez GomyCode.",
+    "Développeur FullStack JavaScript avec 3 ans d'expérience dans le développement d'applications web (React, Next.js, Node.js) et la mise en place de pipelines CI/CD (Docker, GitLab).",
+    "Également formateur, j'accompagne des apprenants sur les technologies web modernes. Autonome et rigoureux, je conçois des solutions performantes, centrées sur l'expérience utilisateur.",
   ],
 };
 
 export const heroFacts = [
-  { label: "Actuellement", value: "Formateur web, GomyCode" },
-  { label: "En formation", value: "Systèmes, Réseaux et Cloud, IAM" },
+  { label: "Expérience", value: "3 ans en développement web" },
+  { label: "Actuellement", value: "Formateur web, GomyCode Sénégal" },
   { label: "Localisation", value: "Sénégal, titulaire du permis B" },
 ];
 
 export const aboutFacts = [
-  { label: "Langues", value: "Français (natif), anglais (notions)" },
-  { label: "Personnalité", value: "Architecte, INTJ-T" },
-  { label: "Centres d'intérêt", value: "Football, sport, gaming" },
-  { label: "Savoir-être", value: "Leadership, esprit d'équipe, empathie, vision" },
+  { label: "Langues", value: "Français (natif), anglais (technique)" },
+  { label: "En formation", value: "Systèmes, Réseaux et Cloud, IAM" },
+  { label: "Centres d'intérêt", value: "Football, gaming, veille technologique" },
+  { label: "Façon de travailler", value: "Autonome et rigoureux" },
 ];
 
 export type Experience = {
   role: string;
   company: string;
+  type: string;
   period: string;
   current?: boolean;
   description: string;
-  link?: { href: string; label: string };
+  links?: Link[];
 };
 
 export const experience: Experience[] = [
   {
     role: "Formateur Développement Web",
-    company: "GomyCode",
+    company: "GomyCode Sénégal",
+    type: "temps partiel",
     period: "Mai 2024 à aujourd'hui",
     current: true,
     description:
-      "Formation et encadrement d'apprenants en technologies web (HTML, CSS, JavaScript, React), à temps partiel.",
+      "Formation et accompagnement d'apprenants sur les technologies front-end et back-end (JavaScript, React, Node.js). Encadrement de projets pratiques, de la conception au déploiement.",
   },
   {
-    role: "Développeur Full Stack",
-    company: "BT Events",
-    period: "Nov. à déc. 2024",
+    role: "Développeur FullStack",
+    company: "Universal Fab",
+    type: "freelance",
+    period: "Mai à juil. 2026",
     description:
-      "Plateforme digitale d'organisation, de promotion et de gestion d'événements : vente de billets, gestion des accréditations et collaboration avec les prestataires.",
-    link: { href: "https://btevents.net", label: "btevents.net" },
+      "Conception et développement de la plateforme actionnariale de l'entreprise : achat d'actions en ligne, annonces de vente et suivi des transactions. Développement du site vitrine multilingue.",
+    links: [
+      { href: "https://actionnaire.universalfabsen.com", label: "actionnaire.universalfabsen.com" },
+      { href: "https://universalfabsen.com/fr", label: "universalfabsen.com" },
+    ],
   },
   {
-    role: "Développeur, stage",
+    role: "Développeur Web",
     company: "Dioko",
-    period: "Nov. à déc. 2024",
+    type: "stage puis contrat d'un an",
+    period: "Janv. 2025 à avr. 2026",
     description:
-      "Conception et développement d'un site destiné aux services clients, qui facilite l'accès aux informations et à l'assistance, avec paiement en ligne intégré.",
+      "Conception et développement d'une plateforme de service client : accès aux informations, solutions d'assistance et paiement en ligne intégré. Participation à tout le cycle de développement, du recueil des besoins à la mise en production.",
+  },
+  {
+    role: "Développeur",
+    company: "Axirapp",
+    type: "freelance",
+    period: "Janv. 2026",
+    description:
+      "Conception et développement d'une application de suivi personnel d'habitudes et de progression spirituelle.",
+  },
+  {
+    role: "Développeur FullStack",
+    company: "BT Events",
+    type: "freelance",
+    period: "Nov. 2024 à mars 2025",
+    description:
+      "Développement d'une plateforme de gestion d'événements : billetterie en ligne, gestion des accréditations et collaboration avec les prestataires.",
+    links: [{ href: "https://btevents.net", label: "btevents.net" }],
   },
   {
     role: "Développeur Web",
     company: "Africa Bloom Corporate",
-    period: "Sept. 2024",
-    description: "Site vitrine pour une entreprise du BTP.",
-    link: { href: "https://africabloomcorporate.com", label: "africabloomcorporate.com" },
+    type: "freelance",
+    period: "Mai 2023",
+    description: "Développement du site vitrine d'une entreprise du BTP.",
+    links: [{ href: "https://africabloomcorporate.com", label: "africabloomcorporate.com" }],
   },
 ];
 
@@ -80,68 +107,66 @@ export type Project = {
   kind: string;
   description: string;
   highlights?: string[];
-  tags: string[];
-  link: { href: string; label: string };
+  tags?: string[];
+  link: Link;
+  secondaryLink?: Link;
 };
 
 export const featuredProject: Project = {
-  title: "BT Events",
+  title: "Universal Fab",
   kind: "Client, développement full stack",
   description:
-    "Plateforme digitale dédiée à l'organisation, la promotion et la gestion d'événements, de la billetterie jusqu'aux équipes sur place.",
-  highlights: [
-    "Vente de billets en ligne",
-    "Gestion des accréditations",
-    "Collaboration avec les prestataires",
-  ],
-  tags: ["React", "Node.js", "Paiement en ligne"],
-  link: { href: "https://btevents.net", label: "Voir btevents.net" },
+    "Plateforme actionnariale de l'entreprise, qui permet d'acheter des actions en ligne et de suivre ses opérations, accompagnée d'un site vitrine multilingue.",
+  highlights: ["Achat d'actions en ligne", "Annonces de vente", "Suivi des transactions"],
+  link: { href: "https://actionnaire.universalfabsen.com", label: "Voir la plateforme" },
+  secondaryLink: { href: "https://universalfabsen.com/fr", label: "Site vitrine" },
 };
 
 export const projects: Project[] = [
   {
+    title: "BT Events",
+    kind: "Client, plateforme événementielle",
+    description:
+      "Plateforme de gestion d'événements : billetterie en ligne, accréditations et collaboration avec les prestataires.",
+    link: { href: "https://btevents.net", label: "Voir le site" },
+  },
+  {
     title: "Africa Bloom Corporate",
     kind: "Client, site vitrine",
-    description: "Site vitrine d'une entreprise du BTP, pensé pour présenter ses activités et son savoir-faire.",
-    tags: ["WordPress"],
+    description: "Site vitrine d'une entreprise du BTP.",
     link: { href: "https://africabloomcorporate.com", label: "Voir le site" },
   },
   {
     title: "Pipeline DevSecOps",
     kind: "Projet personnel",
-    description: "Pipeline CI/CD GitLab automatisé et sécurisé pour une application Angular conteneurisée.",
-    tags: ["GitLab CI/CD", "Docker", "Angular"],
-    link: { href: "https://www.linkedin.com/in/sammba-yero-taharka-sow-4863a223a/", label: "Voir sur LinkedIn" },
+    description: "Pipeline CI/CD sécurisé avec GitLab CI pour une application Angular conteneurisée avec Docker.",
+    tags: ["GitLab CI", "Docker", "Angular"],
+    link: {
+      href: "https://www.linkedin.com/posts/sammba-yero-taharka-sow-4863a223a_devops-gitlabci-angular-activity-7356696767507111937-m7q-",
+      label: "Voir sur LinkedIn",
+    },
   },
   {
     title: "CI/CD React et Docker",
     kind: "Projet personnel",
-    description: "Pipeline GitLab qui construit, teste et déploie une application React avec Docker.",
+    description: "Pipeline GitLab avec Docker pour le build, les tests et le déploiement automatisé d'une application React.",
     tags: ["GitLab CI/CD", "Docker", "React"],
     link: { href: "https://gitlab.com/sammba1/alika12", label: "Voir sur GitLab" },
   },
   {
-    title: "Architecture conteneurisée",
-    kind: "Projet personnel",
-    description: "Application React conteneurisée avec Docker et déploiement automatisé de bout en bout.",
-    tags: ["React", "Docker"],
-    link: { href: "https://github.com/Taharka2000?tab=repositories", label: "Voir sur GitHub" },
-  },
-  {
     title: "Portfolio",
     kind: "Projet personnel",
-    description: "Ce site : portfolio Next.js responsive, avec thème clair et sombre.",
-    tags: ["Next.js", "TypeScript"],
+    description: "Ce site : portfolio personnel dynamique et responsive, avec thème clair et sombre.",
+    tags: ["Next.js"],
     link: { href: "https://portfolio-eebs.onrender.com", label: "Voir le site" },
   },
 ];
 
 export const skills = [
-  { group: "Front-end", items: ["HTML", "CSS3", "JavaScript ES6", "TypeScript", "React", "Angular", "Next.js", "Tailwind CSS"] },
-  { group: "Back-end", items: ["Node.js", "Express.js"] },
-  { group: "Bases de données", items: ["MongoDB", "SQL"] },
-  { group: "DevOps et outils", items: ["Docker", "Git", "GitHub", "GitLab", "CI/CD", "DevSecOps"] },
-  { group: "CMS", items: ["WordPress"] },
+  { group: "Front-end", items: ["JavaScript", "React", "Next.js"] },
+  { group: "Back-end", items: ["Node.js", "Express.js", "MongoDB", "API REST"] },
+  { group: "DevOps", items: ["Docker", "GitLab CI/CD", "Linux"] },
+  { group: "Outils", items: ["Git", "GitHub", "GitLab", "Postman", "WordPress"] },
 ];
 
 export type Education = {
@@ -158,10 +183,9 @@ export const education: Education[] = [
     program: "Systèmes, Réseaux et Cloud",
     period: "2025 à aujourd'hui",
     current: true,
-    detail: "Formation en cours, pour compléter le développement par l'infrastructure et le cloud.",
   },
-  { school: "Edacy", program: "FullStack JS", period: "2024", detail: "Formation intensive en développement web full stack." },
-  { school: "GomyCode", program: "FullStack JS", period: "2023", detail: "Technologies front-end et back-end JavaScript." },
+  { school: "Edacy", program: "FullStack JavaScript", period: "2024" },
+  { school: "GomyCode", program: "FullStack JavaScript", period: "2023" },
   { school: "Université Numérique Cheikh Hamidou Kane", program: "Licence Développement Web et Mobile", period: "2021 à 2023" },
   { school: "La Maïeutique", program: "Baccalauréat L2", period: "2020" },
 ];

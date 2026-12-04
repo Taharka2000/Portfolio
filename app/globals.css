@@ -389,6 +389,8 @@ h3 {
   align-items: center;
   gap: var(--space-1);
   min-block-size: var(--space-6);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   font-weight: var(--weight-medium);
   color: var(--color-accent);
   text-decoration: underline;
@@ -688,9 +690,16 @@ h3 {
   line-height: var(--leading-relaxed);
 }
 
-.dated-list__body .text-link,
-.edu .text-link {
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
   margin-block-start: var(--space-3);
+}
+
+.link-row li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 /* À propos : titre à gauche, prose à droite */
@@ -847,12 +856,29 @@ h3 {
   transform: translateY(-0.1em);
 }
 
+.card__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-5);
+  margin-block-start: auto;
+  padding-block-start: var(--space-6);
+}
+
+.card--featured .card__footer {
+  padding-block-start: var(--space-8);
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-block-start: auto;
-  padding-block-start: var(--space-6);
 }
 
 .tag-list li {
@@ -864,15 +890,6 @@ h3 {
   color: var(--color-text-muted);
 }
 
-.card__link {
-  margin-block-start: var(--space-5);
-  align-self: flex-start;
-}
-
-.card__cta {
-  margin-block-start: var(--space-8);
-  align-self: flex-start;
-}
 
 @media (max-width: 960px) {
   .bento {
